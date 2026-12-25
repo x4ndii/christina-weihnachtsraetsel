@@ -12,3 +12,4 @@ const pages=[
 ];
 let n=0;const $=id=>document.getElementById(id);function draw(){let x=pages[n];$('label').textContent=x[0];$('orn').textContent=x[1];$('title').textContent=x[2];$('copy').innerHTML=x[3];$('next').textContent=x[4];$('back').disabled=n===0;$('dots').textContent=[0,1,2,3].map(i=>i===n-1?'●':'○').join(' ');if(n===0)$('dots').textContent='○ ○ ○ ○'}$('back').onclick=()=>{n=Math.max(0,n-1);draw()};$('next').onclick=()=>{n=n===4?0:Math.min(4,n+1);draw()};let s=Number(new URLSearchParams(location.search).get('step'));if(s>=1&&s<=4)n=s;draw();
 </script></body></html>
+<!-- GitHub Pages rebuild trigger -->
